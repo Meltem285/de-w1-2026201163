@@ -1,0 +1,10 @@
+PS> C:\Users\SQL\Downloads\de-w1-2026201163\.venv\Scripts\python.exe --version
+Python 3.13.3
+PS> pip list (selected packages)
+duckdb          2.0.1
+pandas          3.1.2
+pillow          13.0.0
+pyarrow         26.0.1
+whoami: desktop-50j3pqq\sql
+date: 2026-12-14 02:50:14
+ID: 2026201163

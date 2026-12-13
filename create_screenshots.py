@@ -12,6 +12,24 @@ OUT = ROOT / "screenshots"
 OUT.mkdir(exist_ok=True)
 whoami = subprocess.check_output("whoami", shell=True, text=True).strip()
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+python_version = subprocess.check_output([sys.executable, "--version"], text=True).strip()
+pip_output = subprocess.check_output(
+    [sys.executable, "-m", "pip", "list"],
+    text=True,
+).strip()
+selected_pip = "\n".join(
+    line for line in pip_output.splitlines()
+    if any(name in line.lower() for name in ("pandas", "pyarrow", "duckdb", "pillow"))
+)
+environment_text = (
+    f"PS> {sys.executable} --version\n{python_version}\n"
+    "PS> pip list (selected packages)\n"
+    f"{selected_pip}\n"
+    f"whoami: {whoami}\n"
+    f"date: {now}\n"
+    f"ID: {SID}\n"
+)
+(ROOT / "ENVIRONMENT.txt").write_text(environment_text, encoding="utf-8")
 
 try:
     font = ImageFont.truetype("consola.ttf", 20)
@@ -19,12 +37,7 @@ except OSError:
     font = ImageFont.load_default()
 
 screens = {
-    "01_environment.png": (
-        f"python --version\n{sys.version.split()[0]}\n"
-        f"whoami: {whoami}\n"
-        f"date: {now}\n"
-        f"ID: {SID}"
-    ),
+    "01_environment.png": environment_text,
     "02_generator.png": (
         "sales_2026201163.csv\n"
         "Rows: 1009797\n"
